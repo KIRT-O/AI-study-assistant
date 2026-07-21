@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block title %}Learning Loop{% endblock %}
+
+{% block css %}
+<!-- same design from quiz -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/quiz.css') }}">
+{% endblock %}
+
+{% block main %}
+
+<h2>Loop {{ current + 1 }} / {{ total }}</h2>
+
+<h3>{{ question.question }}</h3>
+
+<!-- change the route to loop -->
+<form action="/loop/answer" method="POST">
+
+{% for key, value in question.options.items() %}
+
+<label class="quiz-option">
+
+    <input
+        type="radio"
+        name="answer"
+        value="{{ key }}"
+        required
+    >
+
+    <span>
+        <strong>{{ key }}.</strong> {{ value }}
+    </span>
+
+</label>
+
+{% endfor %}
+
+    <button class="generate-btn" type="submit">
+        Submit Answer
+    </button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- make the title change every page -->
+    <title>{% block title %}AI Study Assistant{% endblock %}</title>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    
+    <!-- the files that are common to all pages -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+    
+    <!-- if i need to add custom CSS for a specific page -->
+    {% block css %}{% endblock %}
+</head>
+<body>
+
+    <!-- Navbar for all pages -->
+    <nav class="navbar">
+        <a href="{{ url_for('home') }}" class="logo">
+            AI Study Assistant
+        </a>
+        <ul class="nav-links"> 
+            <a href="{{ url_for('home') }}#features">Features</a>
+            <a href="{{ url_for('home') }}#about">About</a>
+        </ul>
+<div class="login-btn">
+    {% if session.get("user_id") %}
+
+        <span class="username">
+            👤.{{ current_user.username }}
+        </span>
+
+        <a href="{{ url_for('logout') }}">Logout</a>
+
+    {% else %}
+
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+
+    {% endif %}
+</div>
+    </nav>
+
+    <!-- here the content of each page will be injected (such as index or login) -->
+    <main>
+        {% block main %}{% endblock %}
+    </main>
+
+    <!-- Footer in all pages -->
+    <footer class="footer">
+        <h3>AI Study Assistant</h3>
+        <p>Developed as a CS50 Final Project.</p>
+        <p>&copy; 2026 AI Study Assistant. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

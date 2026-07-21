@@ -1,0 +1,86 @@
+<!-- take structure from layout.html -->
+{% extends "layout.html" %}
+
+<!-- get the current page title -->
+{% block title %}
+    Home - AI Study Assistant
+{% endblock %}
+
+<!-- inject content specific to the index page only inside the main block -->
+{% block main %}
+
+    <!-- hero section -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <!--main header -->
+        <h1>Study Smarter with AI</h1>
+        <!-- content -->
+        <p>Organize your notes, summarize PDFs, create quizzes and flashcards with AI..</p>
+      <!-- main buttons -->
+        <div class="hero-buttons">
+          <a href="#features" class="btn">Get Started</a>
+          <a href="#about" class="btn">Learn More</a>
+        </div>
+      </div>
+
+      <!-- ==================================================
+           HERO IMAGE
+           ================================================== -->
+      <div class="hero-image">
+        <img src="{{ url_for('static', filename='images/hero-image.png') }}" alt="AI Study Assistant">
+      </div>
+    </section>
+
+    <!-- features section -->
+    <section class="features" id="features">
+      <!-- features heading -->
+      <h2>Features</h2>
+      <p>Everything you need to study smarter with AI:</p>
+        <div class="feature-cards">
+          <!--PDF summaries-->
+          <a href="{% if session.get('user_id') %}{{ url_for('summary') }}{% else %}{{ url_for('login') }}{% endif %}" class="feature-cards-link">
+            <div class="feature-card">
+                <h3>📄 PDF Summary</h3>
+                <p>Summarize long PDFs into short, easy notes.</p>
+            </div>
+           </a>
+          <!-- AI Quiz Generator -->
+          <a href="{% if session.get('user_id') %}{{ url_for('quiz') }}{% else %}{{ url_for('login') }}{% endif %}" class="feature-cards-link">
+            <div class="feature-card">
+              <h3>🧠 AI Quiz Generator</h3>
+              <p>Create personalized quizzes based on your study material.</p>
+            </div>
+          </a>
+          <!-- AI Chat -->
+          <a href="{% if session.get('user_id') %}{{ url_for('learning_loop') }}{% else %}{{ url_for('login') }}{% endif %}" class="feature-cards-link">
+            <div class="feature-card">
+            <h3>💬 AI Learning Loop</h3>
+            <p>Answer multiple-choice questions and improve your understanding.</p>
+            </div>
+          </a>
+          <!-- Flashcard Creator -->
+          <a href="{% if session.get('user_id') %}{{ url_for('flashcards') }}{% else %}{{ url_for('login') }}{% endif %}" class="feature-cards-link">
+            <div class="feature-card">
+              <h3>📝 Flashcard Creator</h3>
+              <p>Generate flashcards automatically.</p>
+            </div>
+          </a>
+        </div>
+    </section>
+
+    <!-- About section -->
+    <section class="about" id="about">
+      <h2>About</h2>
+      <p>
+        AI Study Assistant is a web application designed to help students
+        study more efficiently using AI-powered tools such as PDF
+        summarization, quizzes, flashcards, and an AI learning loop.
+      </p>
+
+      <p>
+        This project was developed as the final project for Harvard's
+        CS50 course, with a focus on learning modern web development
+        and building practical AI-powered applications.
+      </p>
+    </section>
+    {% endblock %}

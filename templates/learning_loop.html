@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block title %}AI Learning Loop{% endblock %}
+
+{% block css %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/learning_loop.css') }}">
+
+{% endblock %}
+
+{% block main %}
+
+<h1>AI Learning Loop</h1>
+
+<p>Upload a PDF to generate an AI questions.</p>
+
+<form action="/Learning_Loop" method="POST" enctype="multipart/form-data">
+    <label class="upload-box pdf-upload-box">
+        <input class="pdf-input" id="pdf" type="file" name="pdf" accept=".pdf" required>
+        <span id="file-name" class="file-name">📄 Click to choose a PDF</span>
+    </label>
+
+    <!-- modify the counts of the loop -->
+    <div style="margin-top: 15px;">
+        <label for="loop_count">Choose Loop Size:</label>
+        <select name="loop_count" id="loop_count" required>
+            <option value="5">5 Loops</option>
+            <option value="10">10 Loops</option>
+            <option value="15">15 Loops</option>
+            <option value="20">20 Loops</option>
+        </select>
+    </div>
+
+    <button type="submit" class="generate-btn">✨ Generate Questions Loop</button>
+</form>
+
+
+{% endblock %}

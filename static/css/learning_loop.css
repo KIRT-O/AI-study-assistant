@@ -1,0 +1,70 @@
+.loop-options {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    list-style: none;
+}
+
+/***************** Learning loop select styling *****************/
+form[action="/Learning_Loop"] > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 15px !important;
+    max-width: 320px;
+}
+
+form[action="/Learning_Loop"] label[for="loop_count"] {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+#loop_count {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 100%;
+    padding: 14px 48px 14px 16px;
+    border: 1px solid rgba(76, 201, 240, 0.38);
+    border-radius: 14px;
+    background-color: rgba(10, 15, 35, 0.96);
+    color: #f8fafc;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow:
+        0 0 0 1px rgba(76, 201, 240, 0.12),
+        0 10px 24px rgba(3, 7, 18, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M6 8l4 4 4-4' stroke='%234cc9f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 18px 18px;
+}
+
+#loop_count:hover {
+    border-color: rgba(76, 201, 240, 0.7);
+    box-shadow:
+        0 0 0 1px rgba(76, 201, 240, 0.2),
+        0 0 18px rgba(76, 201, 240, 0.18),
+        0 10px 24px rgba(3, 7, 18, 0.5);
+    transform: translateY(-1px);
+}
+
+#loop_count:focus {
+    outline: none;
+    border-color: #f72585;
+    box-shadow:
+        0 0 0 3px rgba(247, 37, 133, 0.18),
+        0 0 22px rgba(247, 37, 133, 0.2),
+        0 10px 24px rgba(3, 7, 18, 0.52);
+}
+
+#loop_count option {
+    background: #0f172a;
+    color: #f8fafc;
+}
+

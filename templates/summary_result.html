@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+
+{% block title %}Summary{% endblock %}
+
+{% block main %}
+
+<h1>📄 AI Summary</h1>
+
+<div class="summary-box">
+    {{ summary | safe }}
+</div>
+
+<a href="/summary" class="btn" id="summary-upload-btn">
+    Upload another PDF
+</a>
+
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+
+{% block title %}Quiz{% endblock %}
+
+
+{% block main %}
+
+<h1>AI Quiz Generator</h1>
+
+<form action="/quiz" method="POST" enctype="multipart/form-data">
+
+    <label class="upload-box pdf-upload-box">
+
+        <input class="pdf-input"
+            id="pdf"
+            type="file"
+            name="pdf"
+            accept=".pdf"
+            required
+        >
+
+        <span id="file-name" class="file-name">
+            📄 Click to choose a PDF
+        </span>
+
+    </label>
+
+    <button class="generate-btn" type="submit">
+        ✨ Generate Quiz
+    </button>
+
+</form>
+
+{% endblock %}

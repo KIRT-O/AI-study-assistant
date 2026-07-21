@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block title %}Learning Loop{% endblock %}
+
+{% block main %}
+
+<h2>Loop {{ current + 1 }} / {{ total }}</h2>
+
+{% if correct %}
+    <h3>✅ Correct!</h3>
+    <p>
+        <strong>{{ question.answer }}.</strong> 
+        {{ question.options[question.answer] }}
+    </p>
+{% else %}
+    <h3>❌ Incorrect</h3>
+    <p>
+        <strong>Your answer:</strong>
+        {{ user_answer }}. {{ question.options[user_answer] }}
+    </p>
+    <p>
+        <strong>Correct answer:</strong>
+        {{ question.answer }}. {{ question.options[question.answer] }}
+    </p>
+{% endif %}
+
+<!-- the explanation provided by the AI -->
+<p>
+    {{ question.explanation }}
+</p>
+
+<form action="/loop/next" method="POST">
+    <button class="generate-btn" type="submit">
+        Next Question →
+    </button>
+</form>
+
+{% endblock %}

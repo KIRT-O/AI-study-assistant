@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block title %}PDF Summary{% endblock %}
+
+{% block main %}
+
+<h1>PDF Summary</h1>
+
+<p>Upload a PDF to generate an AI summary.</p>
+
+<form action="/summary" method="POST" enctype="multipart/form-data">
+
+    <label class="upload-box pdf-upload-box">
+
+        <input class="pdf-input"
+            id="pdf"
+            type="file"
+            name="pdf"
+            accept=".pdf"
+            required
+        >
+
+        <span id="file-name" class="file-name">
+            📄 Click to choose a PDF
+        </span>
+
+    </label>
+
+    <button type="submit" class="generate-btn">
+        ✨ Generate Summary
+    </button>
+
+</form>
+
+{% endblock %}

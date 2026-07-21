@@ -1,0 +1,137 @@
+{% extends "layout.html" %}
+
+{% block title %}
+PDF Flashcards
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/flashcards.css') }}">
+{% endblock %}
+
+{% block main %}
+
+<p id="counter"></p>
+
+<div class="study-card" id="flashcard">
+
+    <h2 id="card-content"></h2>
+
+    <p class="hint">
+        ↻ Click anywhere on the card to flip
+    </p>
+
+</div>
+
+<button id="next-btn" class="action-btn" hidden>
+    Next
+</button>
+
+<div id="finish-actions" hidden>
+
+    <a href="/flashcards" id="upload-btn" class="action-btn">
+        Study Another PDF
+    </a>
+
+    <button id="restart-btn" class="action-btn">
+        Review Again
+    </button>
+
+</div>
+
+<script>
+
+const cards = {{ flashcards | tojson }};
+
+let current = 0;
+let showingFront = true;
+
+function renderCard() {
+
+    document.getElementById("counter").textContent =
+        `Card ${current + 1} / ${cards.length}`;
+
+    document.getElementById("card-content").textContent =
+        showingFront
+            ? cards[current].front
+            : cards[current].back;
+
+    document.querySelector(".hint").textContent =
+        showingFront
+            ? "↻ Click anywhere on the card to reveal the answer"
+            : "✓ Click again to return to the question";
+
+    const nextBtn = document.getElementById("next-btn");
+
+    nextBtn.hidden = showingFront;
+}
+
+
+document.getElementById("flashcard").onclick = function () {
+
+    showingFront = !showingFront;
+
+    renderCard();
+
+};
+
+document.getElementById("next-btn").onclick = function () {
+
+    current++;
+
+    if (current >= cards.length) {
+
+        showFinishScreen();
+        return;
+
+    }
+
+        showingFront = true;
+
+        renderCard();
+    };
+
+
+function showFinishScreen() {
+
+    document.getElementById("card-content").textContent =
+        "🎉 You have completed all flashcards!";
+
+    document.querySelector(".hint").hidden = true;
+
+    document.getElementById("next-btn").hidden = true;
+
+    document.getElementById("finish-actions").hidden = false;
+}
+
+document.getElementById("restart-btn").onclick = function () {
+
+    current = 0;
+    showingFront = true;
+
+
+    showStudyScreen();
+
+};
+
+function showStudyScreen() {
+
+    document.getElementById("finish-actions").hidden = true;
+
+    document.getElementById("flashcard").hidden = false;
+    document.getElementById("counter").hidden = false;
+    document.querySelector(".hint").hidden = false;
+
+    renderCard();
+
+}
+
+renderCard();
+
+
+
+
+
+</script>
+
+{% endblock %}

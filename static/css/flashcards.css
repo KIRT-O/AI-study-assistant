@@ -1,0 +1,104 @@
+.study-card {
+
+    width: min(800px, 90%);
+    height: 420px;
+
+    margin: 40px auto;
+
+    border-radius: 20px;
+
+    padding: 40px;
+
+    background: rgba(255,255,255,.05);
+
+    border: 2px solid #4cc9f0;
+
+    box-shadow: 0 0 25px rgba(76,201,240,.15);
+
+    cursor: pointer;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    transition:.25s;
+}
+
+.study-card:hover {
+
+    transform:translateY(-5px);
+
+    box-shadow:0 0 35px rgba(76,201,240,.3);
+
+}
+
+.flashcard h2{
+
+    font-size:2rem;
+
+}
+
+.hint{
+
+    margin-top:40px;
+
+    color:#aaa;
+
+    font-size:.95rem;
+
+    font-style:italic;
+}
+
+
+.action-btn{
+
+    
+
+    margin:30px auto;
+
+    padding:15px 40px;
+
+    border:none;
+
+    border-radius:10px;
+
+    font-size:1rem;
+
+    cursor:pointer;
+
+    
+    box-shadow: 0 0 0 1px rgba(0, 255, 255, 0.24), 0 0 18px rgba(255, 0, 153, 0.12);
+
+    background: linear-gradient(135deg, #0d1224 0%, #171d35 55%, #22173a 100%);
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    
+    text-decoration: none;
+
+    color: #ffffff;
+    
+}
+
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    border-color: rgba(181, 84, 255, 0.72);
+    box-shadow: 0 0 0 1px rgba(255, 0, 153, 0.4), 0 0 26px rgba(0, 229, 255, 0.28);
+}
+
+#card-content{
+
+    font-size:2rem;
+
+    line-height:1.5;
+
+    text-align:center;
+
+    max-width:90%;
+}
+
+
+

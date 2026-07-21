@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+
+{% block title %}Quiz{% endblock %}
+
+{% block main %}
+
+<h2>Question {{ current + 1 }} / {{ total }}</h2>
+
+{% if correct %}
+
+<h3>✅ Correct!</h3>
+
+{{ question.correct_answer }}.
+{{ question.options[question.correct_answer] }}
+
+{% else %}
+
+<h3>❌ Incorrect</h3>
+
+<p>
+<strong>Your answer:</strong>
+{{ user_answer }}. {{ question.options[user_answer] }}
+</p>
+
+<p>
+<strong>Correct answer:</strong>
+{{ question.answer }}. {{ question.options[question.answer] }}
+</p>
+
+{% endif %}
+
+<p>
+
+{{ question.explanation }}
+
+</p>
+
+<form action="/quiz/next" method="POST">
+
+<button class="generate-btn" type="submit">
+
+    Next Question →
+    
+</button>
+
+</form>
+
+{% endblock %}

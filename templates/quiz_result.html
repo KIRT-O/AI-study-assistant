@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+
+{% block title %}Quiz{% endblock %}
+
+{% block css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/flashcards.css') }}">
+{% endblock %}
+
+{% block main %}
+
+
+<h1>Quiz Completed</h1>
+
+<h2>{{ score }} / {{ total }}</h2>
+
+<h3>{{ percentage }}%</h3>
+
+{% if percentage >= 90 %}
+
+<p>🏆 Excellent! You mastered this document.</p>
+
+{% elif percentage >= 70 %}
+
+<p>🎉 Great job! You understood most of the material.</p>
+
+{% elif percentage >= 50 %}
+
+<p>📚 Good, but reviewing the document would help.</p>
+
+{% else %}
+
+<p>💪 Keep studying and try again.</p>
+
+{% endif %}
+
+<a href="/quiz" class="btn" id="quiz-try-again-btn">
+
+Try Another Quiz
+
+</a>
+
+
+
+
+{% endblock %}

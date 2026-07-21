@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block title %}PDF Flashcards{% endblock %}
+
+{% block main %}
+
+<h1>PDF Flashcards</h1>
+
+<p>Upload a PDF to generate AI flashcards.</p>
+
+<form action="/flashcards" method="POST" enctype="multipart/form-data">
+
+    <label class="upload-box pdf-upload-box">
+
+        <input
+            class="pdf-input"
+            id="pdf"
+            type="file"
+            name="pdf"
+            accept=".pdf"
+            required
+        >
+
+        <span id="file-name" class="file-name">
+            📄 Click to choose a PDF
+        </span>
+
+    </label>
+
+    <button class="generate-btn" type="submit">
+        ✨ Generate Flashcards
+    </button>
+
+</form>
+
+{% endblock %}

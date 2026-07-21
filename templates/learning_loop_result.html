@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block title %}Learning Loop Completed{% endblock %}
+
+{% block main %}
+
+<h1>Learning Loop Completed</h1>
+
+<h2>{{ score }} / {{ total }}</h2>
+<h3>{{ percentage }}%</h3>
+
+{% if percentage >= 90 %}
+    <p>🏆 Excellent! You have successfully mastered these concepts through repetition.</p>
+{% elif percentage >= 70 %}
+    <p>🎉 Great job! The loop helped reinforce your understanding.</p>
+{% elif percentage >= 50 %}
+    <p>📚 Good, but another loop session might help lock in the missing concepts.</p>
+{% else %}
+    <p>💪 The loop showed some gaps. Review the document and try again!</p>
+{% endif %}
+
+<a href="/Learning_Loop" class="btn">
+    Start a New Loop
+</a>
+
+{% endblock %}
