@@ -85,5 +85,9 @@ flask run
 
 ---
 
+## License
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
 
 ## **This was my CS50x final project**
