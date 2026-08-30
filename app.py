@@ -9,7 +9,7 @@ from gemini import generate_flashcards, generate_summary, generate_quiz, generat
 import markdown
 
 # my own helper function to extract text from PDF
-from helpers import extract_pdf_text
+from helpers import extract_pdf_text, check_database_exists, create_database
 
 app = Flask(__name__)
 
@@ -21,6 +21,10 @@ app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 
 # Required to use session encryption safely
 app.secret_key = 'your_super_secret_key_here'
+
+# Check if the database exists, and if not, create it and the users table
+if not check_database_exists("database.db"):
+    create_database("database.db")
 
 db = SQL("sqlite:///database.db")
 
@@ -110,7 +114,7 @@ def login():
 
 
 # make the username appear
-@app.context_processor
+@app.context_processor    # "context_processor" is a Flask feature that allows you to inject variables into the context of all templates rendered by the application.
 def inject_user():
 
     if "user_id" in session:
@@ -120,7 +124,14 @@ def inject_user():
             session["user_id"]
         )
 
-        return {"current_user": user[0]}
+        # if the user exists in the database ...
+        if user:
+            
+            # return the username to be injected into the template context
+            return {"current_user": user[0]}
+
+        # Delete the user_id from the session if the user does not exist in the database
+        session.pop("user_id", None)
 
     return {"current_user": None}
 

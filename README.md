@@ -36,7 +36,7 @@ An interactive, AI-powered web application designed to convert static study mate
 ├── gemini.py           # Gemini API interface with rate-limit handling
 ├── prompts.py          # Optimized prompt engineering templates returning JSON
 ├── helpers.py          # PDF text extraction utilities (PyMuPDF)
-├── database.db         # You have to create this file which is SQLite database for user authentication
+├── database.db         # This file will be automatically created if it's not exists, which is SQLite database for user authentication
 ├── static/             # Custom Cyberpunk CSS stylesheets and main.js
 ├── templates/          # Jinja2 HTML templates
 └── uploads/            # Create this file which is temporary directory for file processing
@@ -76,7 +76,7 @@ pip install -r requirements.txt
 GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
-4. Create `database.db` file and `uploads` folder in the project's folder and leave it
+4. Create `uploads` folder in the project's folder
 
 5. Run with:
 ```bash
