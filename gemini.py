@@ -27,9 +27,7 @@ def generate_summary(text):
 
 # global function to send a prompt to Gemini and return the response
 def ask_gemini(prompt):
-    """
-    Send a prompt to Gemini and return the response.
-    """
+    # Send a prompt to Gemini and return the response.
 
     max_retries = 3
 

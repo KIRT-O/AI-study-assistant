@@ -1,15 +1,12 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 from sqlalchemy import text
 from werkzeug.security import check_password_hash, generate_password_hash
-from werkzeug.utils import secure_filename
 from cs50 import SQL
-import os
-import fitz
-from gemini import generate_flashcards, generate_summary, generate_quiz, generate_ai_loop
 import markdown
 
-# my own helper function to extract text from PDF
-from helpers import extract_pdf_text, check_database_exists, create_database
+# my own libraries functions
+from helpers import check_database_exists, create_database, handle_pdf
+from gemini import generate_flashcards, generate_summary, generate_quiz, generate_ai_loop
 
 app = Flask(__name__)
 
@@ -22,7 +19,7 @@ app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 # Required to use session encryption safely
 app.secret_key = 'your_super_secret_key_here'
 
-# Check if the database exists, and if not, create it and the users table
+# Check if the database doesn't exists, create it with the users table
 if not check_database_exists("database.db"):
     create_database("database.db")
 
@@ -126,7 +123,7 @@ def inject_user():
 
         # if the user exists in the database ...
         if user:
-            
+
             # return the username to be injected into the template context
             return {"current_user": user[0]}
 
@@ -158,38 +155,8 @@ def summary():
     if request.method == "POST":
         if "pdf" not in request.files:
             return redirect("/summary")
-
-        # Get the file object from the request
-        file = request.files["pdf"]
-
-        # Check if the user submitted an empty form without selecting a file
-        if file.filename == "":
-            return redirect("/summary")
-
-        # Security check: Ensure the file extension is strictly '.pdf'
-        if not file.filename.lower().endswith(".pdf"):
-            return "Only PDF files are allowed." 
-
-        # Clean the filename to prevent directory traversal attacks
-        filename = secure_filename(file.filename)
-
-        # Save the file to the designated uploads folder
-        filepath = os.path.join(
-            app.config["UPLOAD_FOLDER"],
-            filename
-        )
-        file.save(filepath)
         
-        try:
-            # Extract text from the uploaded PDF using the helper function
-            text = extract_pdf_text(filepath)
-
-            # make our gemini API summarize the extracted text
-            summary = generate_summary(text)
-        
-        finally:
-            if os.path.exists(filepath):
-                os.remove(filepath)  # remove the uploaded PDF file after processing to save space
+        summary = handle_pdf("/summary", request.files["pdf"], generate_summary)
 
         # Defensive check to catch if it's still None for some reason
         if summary is None:
@@ -220,39 +187,15 @@ def quiz():
     
     if request.method == "POST":
         if "pdf" not in request.files:
-            return redirect("/summary")
-
-        file = request.files["pdf"]
+            return redirect("/quiz")
         
-        if file.filename == "":
-            return redirect("/summary")
+        # handle_pdf owns the temporary upload lifecycle, including cleanup.
+        quiz = handle_pdf("/quiz", request.files["pdf"], generate_quiz)
 
-        if not file.filename.lower().endswith(".pdf"):
-            return "Only PDF files are allowed." 
-
-        filename = secure_filename(file.filename)
-
-        filepath = os.path.join(
-            app.config["UPLOAD_FOLDER"],
-            filename
-        )
-        file.save(filepath)
-        
-        try:
-            
-            text = extract_pdf_text(filepath)
-
-            # make it for quiz instead of summary
-            quiz = generate_quiz(text)
-
-            # save the quiz in the session for later use
-            session["quiz"] = quiz
-            session["current_question"] = 0
-            session["score"] = 0
-        
-        finally:
-            if os.path.exists(filepath):
-                os.remove(filepath)  
+        # Save the generated quiz in the session for later use.
+        session["quiz"] = quiz
+        session["current_question"] = 0
+        session["score"] = 0
 
         # Defensive check to catch if it's still None for some reason
         if quiz is None:
@@ -375,31 +318,7 @@ def flashcards():
         if "pdf" not in request.files:
             return redirect("/flashcards")
 
-        file = request.files["pdf"]
-        
-        if file.filename == "":
-            return redirect("/flashcards")
-        
-        if not file.filename.lower().endswith(".pdf"):
-            return "Only PDF files are allowed." 
-
-        filename = secure_filename(file.filename)
-        
-        filepath = os.path.join(
-            app.config["UPLOAD_FOLDER"],
-            filename
-        )
-        file.save(filepath)
-        
-        try:
-            
-            text = extract_pdf_text(filepath)
-            
-            flashcards = generate_flashcards(text)
-        
-        finally:
-            if os.path.exists(filepath):
-                os.remove(filepath)  # remove the uploaded PDF file after processing to save space
+        flashcards = handle_pdf("/flashcards", request.files["pdf"], generate_flashcards)
 
         # Defensive check to catch if it's still None for some reason
         if flashcards is None:
@@ -427,26 +346,17 @@ def learning_loop():
         if "pdf" not in request.files:
             return redirect("/Learning_Loop")
         
-        file = request.files["pdf"]
-        if file.filename == "":
-            return redirect("/Learning_Loop")
-            
         loop_count = request.form.get("loop_count", 5)  # take the question from the form 
-        filename = secure_filename(file.filename)
-        filepath = os.path.join(app.config["UPLOAD_FOLDER"], filename)
-        file.save(filepath)
         
-        try:
-            text = extract_pdf_text(filepath)
-            loop_data = generate_ai_loop(text, loop_count)
-            
-            # to begin the loop in session 
-            session["loop_questions"] = loop_data
-            session["current_loop_index"] = 0
-            
-        finally:
-            if os.path.exists(filepath):
-                os.remove(filepath)
+        loop_data = handle_pdf(
+            "/Learning_Loop",
+            request.files["pdf"],
+            lambda text: generate_ai_loop(text, loop_count)
+        )
+
+        # Begin the loop in the session.
+        session["loop_questions"] = loop_data
+        session["current_loop_index"] = 0
                 
         return redirect("/loop/question")
 
